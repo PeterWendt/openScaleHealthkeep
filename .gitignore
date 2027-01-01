@@ -68,5 +68,3 @@ fastlane/README.md
 # Bundler lock file (fastlane is only run locally)
 Gemfile.lock
 
-# Test APK committed intentionally for on-device protocol testing
-!data/openScale-debug.apk
