@@ -4,6 +4,9 @@ Working notes for the Healthkeep smart scale support in openScale. Sources: open
 logs, Fitdays (vendor app) report screenshots, the checked-in HCI capture `../btsnoop_hci.log`,
 and the current `HealthKeep280Handler` / `StandardImpedanceLib` implementations.
 
+Status: **protocol decoded from the HCI capture** (see below). Implementation follows on the
+`nano-healthkeep-decode` branch.
+
 ## Source material in this folder
 
 | File | Content |
@@ -11,102 +14,134 @@ and the current `HealthKeep280Handler` / `StandardImpedanceLib` implementations.
 | `openscale_session_0800.txt` | openScale 3.1.5 debug log, 2027-01-01 08:00–08:02, one full weigh-in (99.01 kg) |
 | `openscale_session_1505.txt` | openScale log header only, 2027-01-01 15:05, Bluetooth developer mode enabled |
 | `fitdays_17379.jpg` | Fitdays report, Male / 32 / 185 cm, 2027-01-01 15:08:47 |
-| `fitdays_17380.jpg` / `fitdays_17381.jpg` | Further Fitdays reports, 15:10 / 15:11 (OCR unclear, verify against HCI capture) |
-| `../btsnoop_hci.log` | HCI snoop capture (btsnoop v1, datalink 1002 = HCI UART H4), 448139 bytes, 9834 packets: 1417 HCI commands, 3440 HCI events, 4977 ACL data packets. Decoding pending on the feature branch. |
+| `fitdays_17380.jpg` / `fitdays_17381.jpg` | Further Fitdays reports, 15:10 / 15:11 |
+| `../btsnoop_hci.log` | HCI snoop capture (btsnoop v1, datalink 1002 = HCI UART H4), 448139 bytes, 9834 packets. Contains the complete FITdays and openScale GATT traffic, including the continuation indications missing from the openScale log. |
 
 Privacy note: the logs contain the scale's Bluetooth MAC address and personal health data.
 Keep the repository private or anonymise before publishing.
 
-## Transport (from the openScale log and handler source)
+## Transport
 
-BLE GATT, service `0xFFB0`:
+BLE GATT. The scale exposes standard services (Generic Access `0x1800`, GATT `0x1801`, Device
+Information `0x180A`) plus two vendor services:
 
-| Characteristic | Direction | Used for |
+| Service | Handles | UUID |
 |---|---|---|
-| `0xFFB1` | write | profile / command, 8 bytes |
-| `0xFFB2` | notify | live weight frames (`0xA2`) |
-| `0xFFB3` | indicate | status frames (`0xA1`) and final measurement (`0xA3`) |
+| vendor 1 | `0x001B–0x0023` | `0000FFB0-0000-1000-8000-00805F9B34FB` |
+| vendor 2 | `0x0024–0xFFFF` | custom 128-bit UUID (not needed for measurement) |
 
-Profile write, verified against the log (`AC 02 FB 01 12 B9 CC 41`):
+Within service `0xFFB0`:
 
-```
-AC 02 FB <sex: 01=male, 02=female> <age> <height cm> CC <checksum>
-checksum = sum of bytes 0..6, & 0xFF   (0xAC+0x02+0xFB+0x01+0x12+0xB9+0xCC = 0x41)
-```
-
-The openScale log shows the app sending sex=male, age=18, height=185, while the Fitdays
-profile is Male / 32 / 185 cm — the openScale profile age was wrong.
-
-## Frame structure (current hypothesis, being verified against the HCI capture)
-
-All frames are 20-byte BLE PDUs. Byte 0 is a rolling counter, byte 1 appears to be the
-**payload length counted from the command byte at index 3**:
-
-| Frame | byte 1 | bytes 3 .. 3+len-1 | Check |
+| Characteristic | Value handle | Direction | Used for |
 |---|---|---|---|
-| live `A2` | `07` | `A2 01 19 01 81 B4 00` = 7 bytes | fits exactly |
-| status `A1` | `0A` | `A1 33 31 02 23 00 19 01 0A 19` = 10 bytes | fits exactly |
-| final `A3` (test capture in `HealthKeep280HandlerTest`) | `08` | `A3 00 01 C6 B0 44 01 65` = 8 bytes | fits exactly |
-| final `A3` (user capture 08:02) | `1A` = 26 | only 17 bytes present in the PDU | **9 bytes missing** |
+| `0xFFB1` | `0x001D` | write | commands / profile |
+| `0xFFB2` | `0x001F` | notify | live weight frames (`0xA2`) |
+| `0xFFB3` | `0x0022` | indicate | status (`0xA1`, `0xA0`) and final measurement (`0xA3`) |
 
-So the final measurement message is 26 bytes from the command byte, i.e. a 29-byte frame that
-does not fit into one 20-byte indication. The openScale log contains only the first PDU and no
-continuation, and the handler disconnects immediately after publishing. The HCI capture should
-show whether a continuation indication exists.
+The scale's System ID reads as its MAC address (`F0:2C:59:FF:54:B5`); model string `FG2001B-A`,
+firmware/hardware `1.0.1`.
 
-Known fields (offsets within the 20-byte PDU):
+openScale's existing profile write on FFB1 (`AC 02 FB <sex> <age> <height> CC <chk>`) is accepted
+by the scale and is sufficient to trigger measurements; keep it.
 
-| Field | Live `A2` | Final `A3` |
+## PDU and message structure (verified against the HCI capture)
+
+Every BLE PDU is 20 bytes:
+
+```
+byte 0     message sequence number (same for all fragments of one message)
+byte 1     payload length N (payload = N bytes after the command byte)
+byte 2     fragment index (0 = first PDU, 1 = continuation, ...)
+bytes 3-18 message data chunk (command byte + payload chunk, zero padded)
+byte 19    checksum = sum(bytes 3..18) & 0x1F   (verified on 368/368 captured PDUs)
+```
+
+A message is `command byte + N payload bytes`, split across PDUs. Each PDU carries at most 16
+data bytes (bytes 3..18). Single-PDU messages have fragment index 0 and unused data bytes are
+zero padded. The checksum covers the data bytes including zero padding.
+
+Frame types seen:
+
+- `0xA2` live weight (notify FFB2), N = 7. Payload: `status, 0x19, weight BE24 grams, 00 00`.
+  Status `01`/`02` = weighing, `03` = stable.
+- `0xA1` status (indicate FFB3), N = 10. Constant in all captures; meaning unknown.
+- `0xA0` short status (indicate FFB3), N = 3. Payload `01 00 00` / `02 00 00`; meaning unknown.
+- `0xA3` final measurement (indicate FFB3). Two variants, see below.
+
+## `0xA3` final measurement — full variant (this scale)
+
+N = 26, message = 27 bytes, split into two PDUs (16 + 11 data bytes). Payload layout:
+
+| Payload offset | Size | Meaning |
 |---|---|---|
-| command | byte 3 = `A2` | byte 3 = `A3` |
-| status | byte 4 (`01`/`02` = weighing, `03` = stable) | byte 4 = `19` |
-| constant `0x19` | byte 5 | byte 4 |
-| weight, BE 24-bit grams | bytes 6..8 | bytes 5..7 |
-| heart rate | – | byte 8 (0 = not measured) |
-| impedance (as currently parsed) | – | bytes 9..10, BE 16-bit |
-| additional data | bytes 9..18 mostly zero | bytes 11..18 = four BE16 words, byte 19 unknown |
+| 0 | 1 | marker `0x19` |
+| 1–3 | 3 | weight, big-endian uint24, grams |
+| 4 | 1 | heart rate (0 = not measured) |
+| 5–6 | 2 | BE uint16, whole ohms — word A, frequency 1 (trunk or total impedance; exact semantic unconfirmed) |
+| 7–8 | 2 | BE uint16 ÷ 10 = Ω — limb 1, frequency 1 (arm) |
+| 9–10 | 2 | BE uint16 ÷ 10 = Ω — limb 2, frequency 1 (arm) |
+| 11–12 | 2 | BE uint16 ÷ 10 = Ω — limb 3, frequency 1 (leg) |
+| 13–14 | 2 | BE uint16 ÷ 10 = Ω — limb 4, frequency 1 (leg) |
+| 15–16 | 2 | BE uint16, whole ohms — word B, frequency 2 |
+| 17–18 | 2 | BE uint16 ÷ 10 = Ω — limb 1, frequency 2 (arm) |
+| 19–20 | 2 | BE uint16 ÷ 10 = Ω — limb 2, frequency 2 (arm) |
+| 21–22 | 2 | BE uint16 ÷ 10 = Ω — limb 3, frequency 2 (leg) |
+| 23–24 | 2 | BE uint16 ÷ 10 = Ω — limb 4, frequency 2 (leg) |
+| 25 | 1 | `0x00` |
 
-Reference captures:
+Limb order inferred from the Fitdays impedance table (arms show higher impedance than legs).
+Frequency 1 ≈ 5 kHz (low), frequency 2 ≈ 50 kHz (high).
 
-- Test capture (`HealthKeep280HandlerTest`): `CF 08 00 A3 00 01 C6 B0 44 01 65 … 04`
-  → 116.40 kg, 68 bpm, 357 Ohm, byte 1 = 8 (complete message).
-- User capture 08:02: `00 1A 00 A3 19 01 82 C2 00 00 73 09 C4 08 C0 08 F7 08 C5 15`
-  → 99.01 kg, HR 0, bytes 9..10 = `00 73` = 115, bytes 11..18 = `09 C4 08 C0 08 F7 08 C5`
-  = 2500 / 2240 / 2295 / 2245 (possibly 250.0 / 224.0 / 229.5 / 224.5 Ohm in 0.1 Ohm units),
-  byte 19 = `15`.
+Whole-body (foot-to-foot) impedance, following the DrTrustSSW532 handler pattern:
+`trunk + right leg + left leg` = word A/B + the last two limb words of each frequency.
 
-## Why body composition is missing
+## `0xA3` short variant (upstream `HealthKeep280HandlerTest` capture)
 
-`HealthKeep280Handler` derives fat/water/muscle/bone with `StandardImpedanceLib` from the
-impedance at bytes 9..10. That library (Sun et al. 2003 / Janssen et al.) expects roughly
-500 ± 100 Ohm total impedance for a ~180 cm person and explicitly warns against outliers.
+N = 8, single PDU. Payload: `00, weight BE24 grams, heart rate, impedance BE16 whole ohms, 00`.
+Example `CF 08 00 A3 00 01 C6 B0 44 01 65 … 04` → 116.40 kg, 68 bpm, 357 Ω. No limb data, so
+no segment-based whole-body impedance can be computed; use the impedance word directly.
 
-Reproduced with the 08:02 values (male, 185 cm, 99.01 kg, 115 Ohm):
+## Decoded measurements from the HCI capture
 
-| Value | Raw | Published after clamp |
-|---|---|---|
-| fat-free mass | 210.8 kg (> body weight) | – |
-| body fat | -112.9 % | 0 / dropped |
-| water | 153.7 % | **80.0** (matches log) |
-| muscle | 128.3 % | 99 / dropped |
-| bone | 12.0 kg | **10.0** (matches log) |
+Timestamps below are UTC; the btsnoop epoch conversion is off by 12 days, but time-of-day
+matches the Fitdays reports exactly (14:08:47 UTC = 15:08:47 Europe/Vienna).
 
-The `water=80.0` and `bone=10.0` in the log are therefore clamp artefacts, not measurements.
-With a plausible 500 Ohm the same person yields ~29.7 % fat, ~50.1 % water, ~34.6 % muscle,
-~3.96 kg bone.
+| Fitdays report | Weight | Word A / B (Ω) | Limbs freq 1 (Ω) | Limbs freq 2 (Ω) | Whole-body Z low | Whole-body Z high |
+|---|---|---|---|---|---|---|
+| 17379, 15:08:47 | 100.38 kg | 210 / 195 | 257.5, 247.5, 224.0, 226.0 | 225.5, 214.5, 196.0, 199.0 | 660.0 | 590.0 |
+| 17380, 15:10:09 | 100.47 kg | 200 / 200 | 270.0, 256.0, 224.0, 225.0 | 233.0, 219.0, 198.0, 197.0 | 649.0 | 595.0 |
+| 17381, 15:11:02 | 101.08 kg | 230 / 205 | 249.5, 241.5, 226.5, 225.5 | 214.0, 209.0, 197.0, 201.0 | 682.0 | 603.0 |
 
-Fitdays shows segmental impedances around 196–257 Ohm (two frequencies, five segments) and a
-plausible total result (e.g. 22.7 kg fat mass, 22.8 % body fat at ~100 kg in `fitdays_17379.jpg`).
-The scale itself computes results; openScale currently ignores everything except weight/HR/one
-impedance word.
+All limb values match the Fitdays "Bioelectrical impedance" tables, confirming the layout.
 
-## Open questions for the HCI decode
+## Why body composition was missing, and the implementation approach
 
-1. Does a continuation indication carry the remaining 9 bytes of the `A3` message?
-2. Which bytes carry the segmental impedances, and in which unit (Ohm vs 0.1 Ohm)?
-3. What are the `A1` status frame fields (`33 31`, `02 23`, …)?
-4. Is byte 19 a checksum? Which algorithm (sum8 / XOR / CRC-8)?
-5. Do all indications arrive, or does the scale also use other characteristics not subscribed
-   to by the handler?
-6. Can openScale simply publish the scale's own body-composition values instead of deriving
-   them with `StandardImpedanceLib`?
+The scale does **not** transmit ready-made body fat/water/muscle values; Fitdays computes them
+on the phone from the impedances with a proprietary algorithm. The old handler read word A as
+a generic impedance and fed it to `StandardImpedanceLib`, which expects roughly 500 ± 100 Ω
+total impedance. At ~115–210 Ω that produced impossible values (fat-free mass above body
+weight), which the handler then clamped — hence `water=80.0` and `bone=10.0` in the log instead
+of real measurements.
+
+Implementation on the feature branch:
+
+1. Reassemble multi-PDU messages and verify the `& 0x1F` checksum; ignore invalid PDUs.
+2. Parse weight, heart rate and all impedance words of both `0xA3` variants.
+3. Compute whole-body impedance from trunk + legs per frequency and publish it as
+   `IMPEDANCE` (50 kHz) and `IMPEDANCE_LOW` (5 kHz).
+4. Derive body composition with `StandardImpedanceLib` from the 50 kHz whole-body impedance,
+   with sanity checks: publish weight/impedance only if the estimate is implausible, instead of
+   clamping fake values.
+
+Expected difference from Fitdays: with these captures `StandardImpedanceLib` estimates roughly
+35–36 % body fat where Fitdays reports roughly 23–25 %. Both are estimates; the raw weight and
+impedances match exactly. openScale shows estimates from standard BIA formulas, which can differ
+from the vendor app's closed formulas (same situation as the Dr. Trust SSW532 support).
+
+## Remaining open questions
+
+1. Exact semantic of words A/B (trunk vs. total impedance) — whole-body impedance is computed
+   from trunk + legs either way.
+2. Meaning of the `0xA0`/`0xA1` status frames and the host `0xB0`/`0xB1` commands.
+3. Frequency labels (assumed 5 kHz / 50 kHz from the Fitdays report).
+4. Whether the second vendor service (`0x0024–0xFFFF`) carries history data worth reading.
