@@ -1,0 +1,214 @@
+| Field | Value |
+|---|---|
+| Time | 2027-01-01 08:00:21.824 |
+| Timezone | Europe/Vienna (UTC 1h) |
+| Session ID | 1a2d00caec0 |
+| App | openScale |
+| Version | 3.1.5 (79) |
+| Package | com.health.openscale |
+| Build Type | release |
+| Device | Google Pixel 9a |
+| Android | 17 (API 37) |
+| Build ID | 2026122601 |
+| Build Time | 2026-12-15T05:09:57Z |
+| Git SHA | 30c30c3c |
+
+```diff
+? 2027-01-01 08:00:21.824 D/openScaleLog: Initial markdown-diff headers written to: /storage/emulated/0/Android/data/com.health.openscale/files/logs/openScale_current_log.txt
+? 2027-01-01 08:00:21.825 D/openScaleLog: Initial markdown-diff headers written to: /storage/emulated/0/Android/data/com.health.openscale/files/logs/openScale_current_log.txt
++ 2027-01-01 08:00:21.825 I/openScaleLog: File logging enabled during runtime – started fresh session log.
+? 2027-01-01 08:01:36.261 D/BluetoothActionButton: User clicked bluetooth icon connect → trying to connect to saved device HEALTHKEEP
++ 2027-01-01 08:01:36.262 I/BleConnector: Attempting to connect to HEALTHKEEP
+? 2027-01-01 08:01:36.262 D/BleConnector: Switching to new device: Releasing active communicator: null
+? 2027-01-01 08:01:36.262 D/BleConnector: Switching to new device: Active communicator released and set to null.
++ 2027-01-01 08:01:36.264 I/ScaleHandlerFactory: Handler 'HealthKeep280Handler' for 'healthkeep.smart_scale' with linkMode=CONNECT_GATT.
++ 2027-01-01 08:01:36.266 I/BleConnector: ActiveCommunicator successfully created: GattScaleAdapter. Starting observation job...
+? 2027-01-01 08:01:36.267 D/BleConnector: Adapter isConnected: false for HEALTHKEEP (Status: CONNECTING)
++ 2027-01-01 08:01:36.267 I/BleConnector: Adapter no longer reports connected for HEALTHKEEP. Current status: CONNECTING. Expecting Disconnected Event.
++ 2027-01-01 08:01:40.429 I/GattScaleAdapter: Found F0:2C:59:FF:54:B5 → stop scan + connect
+? 2027-01-01 08:01:42.315 D/GattScaleAdapter: Services discovered for F0:2C:59:FF:54:B5
+? 2027-01-01 08:01:42.316 D/HealthKeep280Handler: attach()
+? 2027-01-01 08:01:42.317 D/HealthKeep280Handler: handleConnected(userId=1, height=185.0, age=18)
++ 2027-01-01 08:01:42.318 I/HealthKeep280Handler: Starting connection sequence for Healthkeep scale.
+? 2027-01-01 08:01:42.319 D/GattScaleAdapter: → set notify on chr=0000ffb2-0000-1000-8000-00805f9b34fb svc=0000ffb0-0000-1000-8000-00805f9b34fb
+? 2027-01-01 08:01:42.319 D/BleConnector: Adapter isConnected: true for HEALTHKEEP (Status: CONNECTING)
++ 2027-01-01 08:01:42.320 I/BleConnector: Successfully connected to HEALTHKEEP via adapter's isConnected flow.
+? 2027-01-01 08:01:42.324 D/BleConnector: BluetoothEvent received: Connected(deviceName=HEALTHKEEP, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:42.325 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Please step barefoot on the scale, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
++ 2027-01-01 08:01:42.325 I/BleConnector: Event: Connected to HEALTHKEEP (F0:2C:59:FF:54:B5)
+? 2027-01-01 08:01:42.326 D/BleConnector: Event: Message from HEALTHKEEP: Please step barefoot on the scale
+? 2027-01-01 08:01:42.382 D/GattScaleAdapter: ← notify state chr=0000ffb2-0000-1000-8000-00805f9b34fb status=SUCCESS
+? 2027-01-01 08:01:42.455 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[00 07 00 A2 01 19 01 81 B4 00 00 00 00 00 00 00 00 00 00 12]
+? 2027-01-01 08:01:42.456 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 98.74, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:42.457 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 98.74
+? 2027-01-01 08:01:42.504 D/GattScaleAdapter: → set notify on chr=0000ffb3-0000-1000-8000-00805f9b34fb svc=0000ffb0-0000-1000-8000-00805f9b34fb
+? 2027-01-01 08:01:42.544 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[01 07 00 A2 01 19 01 83 80 00 00 00 00 00 00 00 00 00 00 00]
+? 2027-01-01 08:01:42.545 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.20, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:42.545 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.20
+? 2027-01-01 08:01:42.589 D/GattScaleAdapter: ← notify state chr=0000ffb3-0000-1000-8000-00805f9b34fb status=SUCCESS
+? 2027-01-01 08:01:42.680 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[02 07 00 A2 01 19 01 83 80 00 00 00 00 00 00 00 00 00 00 00]
+? 2027-01-01 08:01:42.680 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.20, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:42.680 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.20
+? 2027-01-01 08:01:42.773 D/GattScaleAdapter: ← received data chr=0000ffb3-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[00 0A 00 A1 33 31 02 23 00 19 01 0A 19 00 00 00 00 00 00 07]
+? 2027-01-01 08:01:42.793 D/GattScaleAdapter: → write to chr=0000ffb1-0000-1000-8000-00805f9b34fb svc=0000ffb0-0000-1000-8000-00805f9b34fb len=8 withResp=true payload=[AC 02 FB 01 12 B9 CC 41]
+? 2027-01-01 08:01:42.860 D/GattScaleAdapter: ← write response chr=0000ffb1-0000-1000-8000-00805f9b34fb len=8 status=SUCCESS payload=[AC 02 FB 01 12 B9 CC 41]
+? 2027-01-01 08:01:42.904 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[03 07 00 A2 01 19 01 83 6C 00 00 00 00 00 00 00 00 00 00 0C]
+? 2027-01-01 08:01:42.905 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.18, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:42.905 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.18
+? 2027-01-01 08:01:43.041 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[04 07 00 A2 01 19 01 83 12 00 00 00 00 00 00 00 00 00 00 12]
+? 2027-01-01 08:01:43.042 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.09, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:43.043 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.09
+? 2027-01-01 08:01:43.175 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[05 07 00 A2 01 19 01 83 12 00 00 00 00 00 00 00 00 00 00 12]
+? 2027-01-01 08:01:43.176 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.09, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:43.177 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.09
+? 2027-01-01 08:01:43.311 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[06 07 00 A2 01 19 01 83 08 00 00 00 00 00 00 00 00 00 00 08]
+? 2027-01-01 08:01:43.314 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.08, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:43.314 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.08
+? 2027-01-01 08:01:43.353 D/GattScaleAdapter: ← received data chr=0000ffb3-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[00 0A 00 A1 33 31 02 23 00 19 01 0A 19 00 00 00 00 00 00 07]
+? 2027-01-01 08:01:43.444 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[07 07 00 A2 01 19 01 82 FE 00 00 00 00 00 00 00 00 00 00 1D]
+? 2027-01-01 08:01:43.445 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.07, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:43.445 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.07
+? 2027-01-01 08:01:43.533 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[08 07 00 A2 01 19 01 82 EA 00 00 00 00 00 00 00 00 00 00 09]
+? 2027-01-01 08:01:43.534 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.05, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:43.534 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.05
+? 2027-01-01 08:01:43.672 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[09 07 00 A2 01 19 01 82 E0 00 00 00 00 00 00 00 00 00 00 1F]
+? 2027-01-01 08:01:43.673 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.04, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:43.674 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.04
+? 2027-01-01 08:01:43.805 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[0A 07 00 A2 01 19 01 82 D6 00 00 00 00 00 00 00 00 00 00 15]
+? 2027-01-01 08:01:43.806 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.03, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:43.806 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.03
+? 2027-01-01 08:01:43.850 D/GattScaleAdapter: ← received data chr=0000ffb3-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[00 0A 00 A1 33 31 02 23 00 19 01 0A 19 00 00 00 00 00 00 07]
+? 2027-01-01 08:01:43.938 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[0B 07 00 A2 01 19 01 82 CC 00 00 00 00 00 00 00 00 00 00 0B]
+? 2027-01-01 08:01:43.939 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.02, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:43.940 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.02
+? 2027-01-01 08:01:44.028 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[0C 07 00 A2 01 19 01 82 B8 00 00 00 00 00 00 00 00 00 00 17]
+? 2027-01-01 08:01:44.029 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.00, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:44.029 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.00
+? 2027-01-01 08:01:44.167 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[0D 07 00 A2 01 19 01 82 B8 00 00 00 00 00 00 00 00 00 00 17]
+? 2027-01-01 08:01:44.170 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.00, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:44.170 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.00
+? 2027-01-01 08:01:44.300 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[0E 07 00 A2 01 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 01]
+? 2027-01-01 08:01:44.302 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.01, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:44.302 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.01
+? 2027-01-01 08:01:44.343 D/GattScaleAdapter: ← received data chr=0000ffb3-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[00 0A 00 A1 33 31 02 23 00 19 01 0A 19 00 00 00 00 00 00 07]
+? 2027-01-01 08:01:44.435 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[0F 07 00 A2 01 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 01]
+? 2027-01-01 08:01:44.437 D/BleConnector: BluetoothEvent received: DeviceMessage(message=Measuring weight: 99.01, deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
+? 2027-01-01 08:01:44.437 D/BleConnector: Event: Message from HEALTHKEEP: Measuring weight: 99.01
+? 2027-01-01 08:01:47.323 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[10 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:47.544 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[11 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:47.813 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[12 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:48.037 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[13 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:48.305 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[14 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:48.534 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[15 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:48.804 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[16 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:49.074 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[17 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:49.298 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[18 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:49.567 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[19 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:49.796 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[1A 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:50.062 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[1B 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:50.286 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[1C 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:50.559 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[1D 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:50.828 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[1E 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:51.054 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[1F 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:51.323 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[20 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:51.549 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[21 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:51.816 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[22 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:52.045 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[23 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:52.315 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[24 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:52.535 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[25 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:52.808 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[26 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:53.078 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[27 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:53.304 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[28 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:53.574 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[29 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:53.797 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[2A 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:54.068 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[2B 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:54.293 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[2C 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:54.564 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[2D 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:54.789 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[2E 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:55.059 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[2F 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:55.331 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[30 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:55.562 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[31 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:55.825 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[32 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:56.050 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[33 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:56.319 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[34 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:56.541 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[35 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:56.812 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[36 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:57.039 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[37 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:57.309 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[38 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:57.577 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[39 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:57.804 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[3A 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:58.074 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[3B 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:58.299 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[3C 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:58.569 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[3D 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:58.792 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[3E 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:59.066 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[3F 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:59.290 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[40 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:59.557 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[41 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:01:59.829 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[42 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:00.051 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[43 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:00.323 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[44 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:00.548 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[45 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:00.818 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[46 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:01.045 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[47 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:01.315 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[48 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:01.539 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[49 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:01.807 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[4A 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:02.079 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[4B 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:02.304 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[4C 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:02.575 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[4D 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:02.798 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[4E 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:03.068 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[4F 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:03.292 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[50 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:03.566 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[51 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:03.835 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[52 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:04.060 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[53 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:04.328 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[54 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:04.552 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[55 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:04.823 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[56 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:05.048 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[57 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:05.320 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[58 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:05.545 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[59 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:05.814 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[5A 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:06.090 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[5B 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:06.309 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[5C 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:06.579 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[5D 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:06.803 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[5E 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:07.072 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[5F 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:07.301 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[60 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:07.570 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[61 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:07.795 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[62 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:08.065 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[63 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:08.333 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[64 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:08.558 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[65 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:08.830 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[66 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:09.052 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[67 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:09.322 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[68 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:09.547 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[69 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:09.819 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[6A 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:10.046 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[6B 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:10.312 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[6C 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:10.584 D/GattScaleAdapter: ← received data chr=0000ffb2-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[6D 07 00 A2 03 19 01 82 C2 00 00 00 00 00 00 00 00 00 00 03]
+? 2027-01-01 08:02:10.811 D/GattScaleAdapter: ← received data chr=0000ffb3-0000-1000-8000-00805f9b34fb len=20 status=SUCCESS payload=[00 1A 00 A3 19 01 82 C2 00 00 73 09 C4 08 C0 08 F7 08 C5 15]
+? 2027-01-01 08:02:10.812 D/HealthKeep280Handler: Final measurement indication received: 00, 1A, 00, A3, 19, 01, 82, C2, 00, 00, 73, 09, C4, 08, C0, 08, F7, 08, C5, 15
++ 2027-01-01 08:02:10.814 I/HealthKeep280Handler: Publishing final measurement: 99.01 kg, Impedance: 115 Ohm, HR: 0 bpm
++ 2027-01-01 08:02:10.814 I/HealthKeep280Handler: ← publish measurement to app
+? 2027-01-01 08:02:10.819 D/BleConnector: BluetoothEvent received: MeasurementReceived(measurement=ScaleMeasurement(userId=1, dateTime=Fri Jan 01 08:02:10 GMT+01:00 2027, values=builtin.weight=99.01, builtin.impedance=115.0, builtin.water=80.0, builtin.bone=10.0), deviceAddress=F0:2C:59:FF:54:B5) for HEALTHKEEP
++ 2027-01-01 08:02:10.820 I/BleConnector: Event: Measurement received from HEALTHKEEP: Weight 99.01
++ 2027-01-01 08:02:10.821 I/BleConnector: (HEALTHKEEP): Saving measurement for App User ID 1.
+? 2027-01-01 08:02:10.822 D/HealthKeep280Handler: → request BLE disconnect
++ 2027-01-01 08:02:10.833 I/MeasurementTransformation: Carry-over: inherited 1 value(s) from measurement 3.
++ 2027-01-01 08:02:10.837 I/GattScaleAdapter: Disconnected F0:2C:59:FF:54:B5: SUCCESS
+? 2027-01-01 08:02:10.838 D/HealthKeep280Handler: handleDisconnected()
+? 2027-01-01 08:02:10.838 D/HealthKeep280Handler: detach()
+? 2027-01-01 08:02:10.839 D/BleConnector: BluetoothEvent received: Disconnected(deviceAddress=F0:2C:59:FF:54:B5, reason=SUCCESS) for HEALTHKEEP
++ 2027-01-01 08:02:10.840 I/BleConnector: Event: Disconnected from F0:2C:59:FF:54:B5. Reason: SUCCESS
+? 2027-01-01 08:02:10.842 D/BleConnector: Disconnected event: Releasing active communicator: GattScaleAdapter
+? 2027-01-01 08:02:10.843 D/BleConnector: Disconnected event: Active communicator released and set to null.
++ 2027-01-01 08:02:10.846 I/DatabaseRepository: Attempting to insert 1 measurements with their values.
+? 2027-01-01 08:02:10.856 D/DatabaseRepository: Inserting measurement 1/1, userId: 1, with 6 values.
++ 2027-01-01 08:02:10.858 I/DatabaseRepository: Finished inserting measurements. 1 measurements successfully inserted and 0 ignored due to duplicate timestamps.
++ 2027-01-01 08:02:10.859 I/DerivedValues: Starting recalculation of derived values for measurementId: 4
++ 2027-01-01 08:02:10.875 I/DerivedValues: Finished recalculation of derived values for measurementId: 4. Took 15 ms.
++ 2027-01-01 08:02:10.912 I/BleConnector: Measurement from HEALTHKEEP for User 1 saved. Values: 4
+
+```

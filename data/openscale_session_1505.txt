@@ -1,0 +1,27 @@
+| Field | Value |
+|---|---|
+| Time | 2027-01-01 15:05:37.199 |
+| Timezone | Europe/Vienna (UTC 1h) |
+| Session ID | 1a2d192042f |
+| App | openScale |
+| Version | 3.1.5 (79) |
+| Package | com.health.openscale |
+| Build Type | release |
+| Device | Google Pixel 9a |
+| Android | 17 (API 37) |
+| Build ID | 2026122601 |
+| Build Time | 2026-12-15T05:09:57Z |
+| Git SHA | 30c30c3c |
+
+```diff
+storage/emulated/0/Android/data/com.health.openscale/files/logs/openScale_current_log.txt
+! 2027-01-01 15:05:37.198 W/openScaleLog: Failed to delete previous log file on startup: openScale_current_log.txt
+? 2027-01-01 15:05:37.198 D/openScaleLog: Initial markdown-diff headers written to: /storage/emulated/0/Android/data/com.health.openscale/files/logs/openScale_current_log.txt
++ 2027-01-01 15:05:37.198 I/openScaleLog: LogManager initialized. Logging to file: enabled. Log directory: /storage/emulated/0/Android/data/com.health.openscale/files/logs
+? 2027-01-01 15:05:37.199 D/openScaleLog: Initial markdown-diff headers written to: /storage/emulated/0/Android/data/com.health.openscale/files/logs/openScale_current_log.txt
++ 2027-01-01 15:05:37.202 I/openScaleLog: LogManager initialized. Logging to file: enabled. Log directory: /storage/emulated/0/Android/data/com.health.openscale/files/logs
++ 2027-01-01 15:05:37.551 I/BluetoothFacade: User context updated -> peter
++ 2027-01-01 15:05:37.556 I/SharedViewModel: Derived backfill not needed for any user.
++ 2027-01-01 15:05:51.729 I/UserSettingsRepository: Bluetooth developer mode enabled.
+
+```
